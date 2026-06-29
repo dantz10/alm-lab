@@ -22,10 +22,14 @@ $rid = Initialize-RandomIdentifier
 
 function Get-ConnectionByIdOrUrl {
     param(
-        [Parameter(Mandatory)][object[]]$Connections,
+        [object[]]$Connections,
         [Parameter(Mandatory)][string]$Name,
         [Parameter(Mandatory)][string]$Url
     )
+
+    if (-not $Connections -or $Connections.Count -eq 0) {
+        return $null
+    }
 
     return $Connections |
         Where-Object { $_.id -eq $Name -or $_.environmentUrl -eq $Url } |
@@ -47,7 +51,7 @@ foreach ($key in $envs.Keys) {
     $url = Get-LabValue "${key}EnvUrl"
     if (-not $url) {
         Write-Info "Creating $key environment ($domain)..."
-        txc env create --type Sandbox --name $displayName --domain $domain `
+        txc env create --type Developer --name $displayName --domain $domain `
             --region europe --currency EUR --language 1033 --wait
         if ($LASTEXITCODE -ne 0) { Write-Err "Failed to create $key"; exit 1 }
         $url = "https://$domain.crm4.dynamics.com"
