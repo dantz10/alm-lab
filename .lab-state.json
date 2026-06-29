@@ -15,5 +15,11 @@
   "testEnvName": "Warehouse test 1585",
   "testEnvDomain": "wm-test-1585",
   "testEnvUrl": "https://wm-test-1585.crm4.dynamics.com",
-  "testProfile": "test"
+  "testProfile": "test",
+  "appName": "wm-deploy-1585",
+  "appId": "47ac0138-2e22-45b7-986b-9d217356c2b3",
+  "appObjectId": "756b87d4-3620-4ef0-a5e9-11d15e14ec48",
+  "servicePrincipalObjectId": "cce7a12e-4c12-4423-a7df-44d75051e7cc",
+  "federatedCredentialName": "github-main",
+  "dataverseTestUrl": "https://wm-test-1585.crm4.dynamics.com"
 }
